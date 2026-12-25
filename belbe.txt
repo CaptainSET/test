@@ -1,0 +1,30 @@
+CREATE DATABASE IF NOT EXISTS myapp2 CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE myapp2;
+
+-- Таблица 1: пользователи
+CREATE TABLE users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(50) NOT NULL UNIQUE,
+    password VARCHAR(255) NOT NULL,
+    role ENUM('user','admin') NOT NULL DEFAULT 'user'
+);
+
+-- Таблица 2: проекты (или записи)
+CREATE TABLE projects (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    title VARCHAR(150) NOT NULL,
+    description TEXT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Таблица 3: связующая (users <-> projects)
+CREATE TABLE user_projects (
+    user_id INT NOT NULL,
+    project_id INT NOT NULL,
+    PRIMARY KEY (user_id, project_id),
+    FOREIGN KEY (user_id)    REFERENCES users(id)    ON DELETE CASCADE,
+    FOREIGN KEY (project_id) REFERENCES projects(id) ON DELETE CASCADE
+);
+
+-- Стартовый админ (пароль в открытом виде)
+INSERT INTO users (username, password, role) VALUES ('admin', 'admin123', 'admin');
